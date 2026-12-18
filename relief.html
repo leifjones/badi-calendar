@@ -10,7 +10,16 @@ hr{border:0;border-top:1px solid #dcdacb;margin:16px 0}
 @media(max-width:860px){main{display:block;padding:10px 3%}header{font-size:18px;flex-wrap:wrap}#stage{height:clamp(300px,45vh,530px)}h1{font-size:24px;display:inline}aside>small{display:none}#stats{gap:14px;padding:8px 0}b{font-size:18px}small{font-size:9px}.row{margin:6px 0}nav button{padding:7px}#wrap{position:sticky;top:0;z-index:2;background:#faf8f1}button{padding:7px}a{font-size:13px}}
 nav{flex-wrap:wrap;max-width:96%}nav button{padding:6px}#train{margin-top:10px}#train p{margin:7px 0}#train button{font-size:13px;padding:7px}#train select{max-width:66%}#train .rail{margin:6px 0}#train output{font-variant-numeric:tabular-nums}
 </style>
-<header>✴ Mechanical Lab<a href="input.html">Hand travel ↗</a><a href="lab.html">Two-ring gears ↗</a><a href="index.html">Calendar ↗</a></header>
+<link rel="stylesheet" href="site-nav.css">
+<header class="site-header">
+  <span class="site-brand">✴ &nbsp;Badí‘ Calendar</span>
+  <div class="site-links" role="navigation" aria-label="Calendar and mechanical studies">
+    <a href="index.html">Calendar wheel</a>
+    <a href="lab.html">Two-ring gears</a>
+    <a href="relief.html" aria-current="page">Six-ring study</a>
+    <a href="input.html">Hand travel</a>
+  </div>
+</header>
 <main><div id="wrap"><div id="stage"><nav><button data-view="0">Front</button><button data-view="1">Angle</button><button data-view="2">Grazing</button><button data-view="3">Edge</button><button data-view="4">Rear</button><button data-view="5">Section</button></nav><div id="hint"><span>Drag to orbit · Pinch or scroll to zoom</span></div></div>
 <div id="stats"><div><small>Diameter</small><b>24 in</b></div><div><small>Center rise</small><b id="rise"></b></div><div><small>Total stack</small><b id="depth"></b></div></div></div>
 <aside><small>Badí‘ calendar · 03 / drive</small><h1>Six-ring study</h1>
