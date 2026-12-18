@@ -1,0 +1,60 @@
+const $=s=>document.querySelector(s),svg=$('svg'),date=$('#date')
+const names='Bahá Jalál Jamál ‘Aẓamat Núr Raḥmat Kalimát Kamál Asmá’ ‘Izzat Mashíyyat ‘Ilm Qudrat Qawl Masá’il Sharaf Sulṭán Mulk ‘Alá’ Ayyám-i-Há'.split(' ')
+const meanings='Splendour Glory Beauty Grandeur Light Mercy Words Perfection Names Might Will Knowledge Power Speech Questions Honour Sovereignty Dominion Loftiness'.split(' ')
+const weekdays='Jamál Kamál Fiḍál ‘Idál Istijlál Istiqlál Jalál'.split(' ')
+const iso=t=>new Date(t*dayMs).toISOString().slice(0,10)
+date.min=iso(min);date.max=iso(max)
+let t,bottom=false,rings=[]
+function draw(value=t){
+ t=Math.min(max,Math.max(min,value));date.value=iso(t)
+ const {i,y,m,d,w,r,v,k}=read(t),ha=m===19
+ $('#civil').textContent=new Date(t*dayMs).toLocaleDateString('en-US',{dateStyle:'full',timeZone:'UTC'})
+ $('#headline').textContent=(d+1)+' '+names[m]+' · '+y+' B.E.'
+ const labels=['Weekday','Day','Month','Year in Váḥid','Váḥid','Kull-i-Shay’']
+ const named=n=>(n+1)+' · '+names[n]+' (‘'+meanings[n]+'’)'
+ const data=[weekdays[w],ha?(d+1)+' of '+lengths[i]:named(d),ha?names[m]:named(m),r+1,v+1,k+1]
+ $('dl').innerHTML=labels.map((l,j)=>'<div class="row"><dt>'+l+'</dt><dd>'+data[j]+'</dd></div>').join('')
+ $('#topBtn').classList.toggle('active',!bottom);$('#bottomBtn').classList.toggle('active',bottom)
+ let order=[0,1,2,3,4,5];if(!$('#week').checked)order.shift()
+ if($('#reverse').checked)order.reverse()
+ const h=252/order.length,sign=bottom?1:-1
+ let out='<circle r="346" fill="#16453f" stroke="#bf924e" stroke-width="4"/>'
+ rings=[]
+ order.forEach((id,j)=>{
+ const rad=337-(j+.5)*h,count=id===0?7:id===1&&ha?lengths[i]:19
+ rings.push({id,rad,count,h})
+ const dark=j%2===0
+ out+='<circle r="'+rad+'" fill="none" stroke="'+(dark?'#23514a':'#ecdbb7')+'" stroke-width="'+(h-1)+'"/>'
+ const current=[w,d,ha?17:m,r,v,k][id]
+ for(let a=0;a<count;a++){
+ const n=(current+a)%count,angle=a*360/count
+ const str=id===0?weekdays[n]:id===1&&!ha||id===2?names[n]:String(n+1)
+ const width=rad*2*Math.PI/count-9,size=Math.min(id===0?23:19,width/(str.length*.57))
+ out+='<g transform="rotate('+angle+')"><path transform="rotate('+180/count+')" d="M0 '+(rad-h/2)*sign+'v'+h*sign+'" stroke="#bc995d" opacity=".65"/>'
+ if(!a)out+='<rect x="'+(-width/2)+'" y="'+(rad*sign-h/2+2)+'" width="'+width+'" height="'+(h-4)+'" rx="6" fill="#ffdf93" stroke="#bb8435" stroke-width="2"/>'
+ out+='<text y="'+(sign*rad+size*.33)+'" font-size="'+size+'" fill="'+(!a?'#241d13':dark?'#fff6e0':'#203e36')+'">'+(ha&&id===2&&!a?'Há':str)+'</text></g>'
+ }
+ })
+ svg.innerHTML=out+'<circle r="78" fill="none" stroke="#d7b675"/><g fill="#ffedc8"><text y="-34" font-size="23">✴</text><text y="16" font-size="48">'+y+'</text><text y="47" font-size="18">B.E.</text></g>'
+}
+function now(){const x=new Date();draw(Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())/dayMs)}
+$('#today').onclick=now;$('#prev').onclick=()=>draw(t-1);$('#next').onclick=()=>draw(t+1)
+date.onchange=()=>Number.isFinite(date.valueAsNumber)?draw(date.valueAsNumber/dayMs):draw()
+$('#topBtn').onclick=()=>{bottom=false;draw()};$('#bottomBtn').onclick=()=>{bottom=true;draw()}
+for(const s of ['#week','#reverse'])$(s).onchange=()=>draw()
+onkeydown=e=>{if(e.target!==date&&['ArrowLeft','ArrowRight'].includes(e.key))draw(t+(e.key==='ArrowLeft'?-1:1))}
+let drag
+function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())}
+svg.onpointerdown=e=>{
+ const {x,y}=point(e),ring=rings.find(q=>Math.abs(q.rad-Math.hypot(x,y))<q.h/2)
+ if(!ring||ring.id>3)return
+ svg.setPointerCapture(e.pointerId);drag={ring,angle:Math.atan2(y,x),sum:0,start:t}
+}
+svg.onpointermove=e=>{
+ if(!drag)return
+ const {x,y}=point(e),a=Math.atan2(y,x),diff=a-drag.angle
+ drag.angle=a;drag.sum-=Math.atan2(Math.sin(diff),Math.cos(diff))
+ draw(shift(drag.start,drag.ring.id,Math.round(drag.sum*drag.ring.count/(2*Math.PI))))
+}
+svg.onlostpointercapture=()=>drag=null
+now()
