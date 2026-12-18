@@ -6,7 +6,16 @@
 @page{size:portrait;margin:8mm}
 @media print{body{max-width:none;padding:0;background:white;color:black}main,header{display:none}#paper{display:block;width:192mm;margin:auto;font-size:10pt}#pattern{width:192mm;height:192mm}#paper h2{margin:0}#paper p{margin:2mm 0}}
 nav button{padding:9px 3px;font-size:13px;white-space:nowrap}</style>
-<header><strong>✴ Mechanical Lab</strong><a href="relief.html">Six-ring study ↗</a><a href="index.html">Calendar ↗</a></header>
+<link rel="stylesheet" href="site-nav.css">
+<header class="site-header">
+  <span class="site-brand">✴ &nbsp;Badí‘ Calendar</span>
+  <div class="site-links" role="navigation" aria-label="Calendar and mechanical studies">
+    <a href="index.html">Calendar wheel</a>
+    <a href="lab.html">Two-ring gears</a>
+    <a href="relief.html">Six-ring study</a>
+    <a href="input.html" aria-current="page">Hand travel</a>
+  </div>
+</header>
 <main><article><svg id="dial" viewBox="-317 -317 634 634" aria-label="Six calendar rings. Drag the teal weekday ring horizontally to advance or reverse."></svg><p id="note">Drag the teal ring left at the top. The copper arc shows one day of travel.</p></article>
 <aside><div id="pick"><small>24-inch calendar · input study</small><h1>One day by hand</h1>
 <nav><button data-i="0">A · Original</button><button data-i="1">B · Reversed</button><button data-i="2">C · Separate</button></nav><p id="sequence" style="font-size:13px;margin:6px 0"></p></div>
