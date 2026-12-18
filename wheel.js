@@ -25,14 +25,18 @@ function draw(value=t){
  rings.push({id,rad,count,h})
  const dark=j%2===0
  out+='<circle r="'+rad+'" fill="none" stroke="'+(dark?'#23514a':'#ecdbb7')+'" stroke-width="'+(h-1)+'"/>'
- const current=[w,d,sectors.indexOf(m),r,v,k][id]
+ const parked=ha&&id===1
+ const current=[w,parked?0:d,sectors.indexOf(m),r,v,k][id]
  for(let a=0;a<count;a++){
- const n=(current+a)%count,angle=a*360/count
+ const n=(current+a)%count,angle=(a+(parked ? 0.5:0))*360/count
  const str=id===0?weekdays[n]:id===2?names[sectors[n]]:id===1?names[n]:String(n+1)
- const width=rad*2*Math.PI/count-9,size=Math.min(id===0?23:19,width/(str.length*.63))
+ const number=id===1?n+1:id===2&&sectors[n]!==19?sectors[n]+1:null
+ const width=rad*2*Math.PI/count-9,size=Math.min(number?16:id===0?23:19,width/(str.length*.63))
  out+='<g transform="rotate('+angle+')"><path transform="rotate('+180/count+')" d="M0 '+(rad-h/2)*sign+'v'+h*sign+'" stroke="#bc995d" opacity=".65"/>'
  if(!a&&!(ha&&id===1))out+='<rect x="'+(-width/2)+'" y="'+(rad*sign-h/2+2)+'" width="'+width+'" height="'+(h-4)+'" rx="6" fill="#ffdf93" stroke="#bb8435" stroke-width="2"/>'
- out+='<text y="'+(sign*rad+size*.33)+'" font-size="'+size+'" fill="'+(!a&&!(ha&&id===1)?'#241d13':dark?'#fff6e0':'#203e36')+'">'+str+'</text></g>'
+ const ink=!a&&!parked?'#241d13':dark?'#fff6e0':'#203e36'
+ if(number)out+='<text y="'+(sign*rad-3)+'" font-size="15" font-weight="bold" fill="'+ink+'">'+number+'</text>'
+ out+='<text y="'+(sign*rad+(number?7:0)+size*.33)+'" font-size="'+size+'" fill="'+ink+'">'+str+'</text></g>'
  }
  })
  svg.innerHTML=out+'<circle r="78" fill="none" stroke="#d7b675"/><g fill="#ffedc8">'+(ha?'<text y="-15" font-size="29">'+y+' B.E.</text><text y="13" font-size="18">Ayyám-i-Há</text><text y="39" font-size="20">Day '+(d+1)+' of '+lengths[i]+'</text>':'<text y="-34" font-size="23">✴</text><text y="16" font-size="48">'+y+'</text><text y="47" font-size="18">B.E.</text>')+'</g>'
