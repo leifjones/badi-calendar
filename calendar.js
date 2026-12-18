@@ -9,14 +9,16 @@ function read(t){
  const d=delta<342?delta%19:delta-342-(m===18?n:0)
  return {i,y,m,d,w:new Date(t*dayMs).getUTCDay(),r:(y-1)%19,v:Math.floor((y-1)/19)%19,k:Math.floor((y-1)/361)}
 }
+// Calendar IDs 0–18 are months. ID 19 is the unnumbered intercalary period.
+const sectors=[...Array(18).keys(),19,18]
 function shift(t,ring,a){
  const {i,m,d}=read(t)
  if(ring<2)return t+a
  if(ring>3)return t
  let j=i,b=m
  if(ring===2){
-  const z=i*19+(m===19?(a>0?17:18):m)+a
-  j=Math.floor(z/19);b=z%19
+  const z=i*sectors.length+sectors.indexOf(m)+a
+  j=Math.floor(z/sectors.length);b=sectors[z%sectors.length]
  }else j+=a
  if(j<0)return min
  if(j>=lengths.length)return max
