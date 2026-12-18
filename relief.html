@@ -8,11 +8,27 @@ button,select{font:inherit;color:inherit;border-radius:7px;padding:8px 11px;back
 small{font:bold 11px system-ui;color:#805738;letter-spacing:1.6px;text-transform:uppercase}h1{font:36px Georgia;margin:5px 0 14px}.row{margin:10px 0 5px}output{font-variant-numeric:tabular-nums}input{accent-color:#15584a;vertical-align:middle}input[type=range]{width:100%;margin:4px 0 8px}.rail button{flex:1;font-size:14px}.rail{margin-bottom:15px}p,details{color:#50635b;font-size:14px}summary{cursor:pointer}#stats{display:flex;gap:24px;justify-content:center;padding:12px 0}b{display:block;font:23px Georgia}#hint{position:absolute;bottom:9px;left:0;right:0;text-align:center;font-size:12px;pointer-events:none}#hint span{background:#faf8f1de;padding:4px 10px;border-radius:8px}
 hr{border:0;border-top:1px solid #dcdacb;margin:16px 0}
 @media(max-width:860px){main{display:block;padding:10px 3%}header{font-size:18px;flex-wrap:wrap}#stage{height:clamp(300px,45vh,530px)}h1{font-size:24px;display:inline}aside>small{display:none}#stats{gap:14px;padding:8px 0}b{font-size:18px}small{font-size:9px}.row{margin:6px 0}nav button{padding:7px}#wrap{position:sticky;top:0;z-index:2;background:#faf8f1}button{padding:7px}a{font-size:13px}}
+nav{flex-wrap:wrap;max-width:96%}nav button{padding:6px}#train{margin-top:10px}#train p{margin:7px 0}#train button{font-size:13px;padding:7px}#train select{max-width:66%}#train .rail{margin:6px 0}#train output{font-variant-numeric:tabular-nums}
 </style>
 <header>✴ Mechanical Lab<a href="lab.html">Two-ring gears ↗</a><a href="index.html">Calendar ↗</a></header>
-<main><div id="wrap"><div id="stage"><nav><button data-view="0">Front</button><button data-view="1">Angle</button><button data-view="2">Grazing</button><button data-view="3">Edge</button></nav><div id="hint"><span>Drag to orbit · Pinch or scroll to zoom</span></div></div>
-<div id="stats"><div><small>Diameter</small><b>24 in</b></div><div><small>Center rise</small><b id="rise"></b></div><div><small>Face stack</small><b id="depth"></b></div></div></div>
-<aside><small>Badí‘ calendar · 02 / form</small><h1>Six-ring study</h1>
+<main><div id="wrap"><div id="stage"><nav><button data-view="0">Front</button><button data-view="1">Angle</button><button data-view="2">Grazing</button><button data-view="3">Edge</button><button data-view="4">Rear</button><button data-view="5">Section</button></nav><div id="hint"><span>Drag to orbit · Pinch or scroll to zoom</span></div></div>
+<div id="stats"><div><small>Diameter</small><b>24 in</b></div><div><small>Center rise</small><b id="rise"></b></div><div><small>Total stack</small><b id="depth"></b></div></div></div>
+<aside><small>Badí‘ calendar · 03 / drive</small><h1>Six-ring study</h1>
+<div id="train">
+<div class="row"><label for="hub">Center</label><select id="hub"><option>Year odometer</option><option>Plain cap</option><option>Open</option></select></div>
+<div class="rail"><button id="inspect">Zoom to hub</button><button id="advance">+1 year</button><button id="carry">199 → 200</button></div>
+<p id="yearNote"></p>
+<hr>
+<div class="row"><label for="pair">Gear stage</label><select id="pair"><option>All five</option><option>Weekday → Day</option><option>Day → Month</option><option>Month → Year</option><option>Year → Váḥid</option><option>Váḥid → Kull-i-Shay’</option></select></div>
+<div class="rail"><button id="rear">Inspect gears</button><button id="section">Cut through hub</button></div>
+<div class="row"><label for="motion">Ordinary days</label><output id="progress"></output></div>
+<input id="motion" type="range" min="0" max="19" step=".01" value="0">
+<div class="rail"><button id="turn">+1 day</button><button id="play">Run 19 days</button><button id="reset">Reset</button></div>
+<p id="ratios"></p>
+<label><input type="checkbox" id="alternate"> Try 25 → 95 on the day-to-month stage</label>
+<p id="travel"></p>
+<details><summary>How the cutaway works</summary><p>Six concentric sleeves link the faces to five pairs of gear meshes. Each off-center compound turns on its own axle. The Steel collars indicate possible bearing positions. The empty 24 mm bay behind the face is reserved for the intercalary mechanism.</p><p>The counter is a separate carry demonstration. A once-per-year trigger, carry parts, bearing mounts and the Ayyám-i-Há switch still need design. Tooth profiles and clearances are illustrative.</p></details>
+</div><hr><small>Face &amp; materials</small>
 <div class="row"><label for="step">Rise per ring</label><output id="stepVal"></output></div>
 <input type="range" id="step" min="0" max="10" step=".5" value="2.5">
 <div class="rail"><button data-step="0">Flush</button><button data-step="2.5">Subtle</button><button data-step="6">Stepped</button></div>
@@ -27,7 +43,7 @@ hr{border:0;border-top:1px solid #dcdacb;margin:16px 0}
 <label><input type="checkbox" id="pads"> Show three support pads per disc</label>
 <div class="row"><label for="zoom">Zoom</label><output id="zoomVal"></output></div>
 <input type="range" id="zoom" min=".7" max="4" step=".05" value="1">
-<div class="row"><button id="turn">Turn one day</button><button id="reset">Reset study</button></div>
+
 <p>Try Grazing and switch between Flush and Stepped. Each step raises the next ring toward you. The hub follows the innermost ring.</p>
-<details><summary>Construction assumptions</summary><p>Six 3 mm carrier discs share a central axis, with 2 mm between them. Annular spacers lift the visible faces. The stack measurement excludes the housing, bearings and transmission. Optional sliding pads sit under the carriers. The exploded view exaggerates separation.</p><p>Illustrative finishes and ordinary-day motion from 1 Bahá 183 B.E. The motion loops after 19 days. This study covers shape and clearance, with no simulation of friction, gearing or dust.</p></details></aside></main>
-<script src="three.min.js"></script><script src="relief.js"></script></html>
+<details><summary>Construction assumptions</summary><p>Six 3 mm carrier discs share a central axis, with 2 mm between them. Annular spacers lift the visible faces. The stack measurement includes the gears and reserved bay but excludes the enclosure. Optional sliding pads sit under the carriers. The exploded view exaggerates separation.</p><p>Illustrative finishes and ordinary-day motion from 1 Bahá 183 B.E. The motion stops after 19 days. The model does not simulate friction, loads or dust.</p></details></aside></main>
+<script src="three.min.js"></script><script src="relief.js?v=3"></script></html>
