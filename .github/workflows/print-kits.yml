@@ -1,0 +1,43 @@
+name: Build printable calendar kits
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'engineering/**/*.scad'
+      - 'engineering/indexer/README.md'
+      - 'engineering/bench02/README.md'
+      - 'engineering/build_kits.py'
+      - '.github/workflows/print-kits.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  kits:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install OpenSCAD
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends openscad unzip
+      - name: Export and check printable parts
+        run: |
+          python3 engineering/build_kits.py
+          unzip -q dist/indexer-kit.zip -d dist/indexer-kit
+          unzip -q dist/bench-02.zip -d dist/bench-02
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexer-kit
+          path: dist/indexer-kit/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bench-02
+          path: dist/bench-02/
+          if-no-files-found: error
