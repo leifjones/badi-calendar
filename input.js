@@ -3,9 +3,10 @@ const boundaries=[304.8,265,220,175,130,96,62]
 const names='Bahá Jalál Jamál ‘Aẓamat Núr Raḥmat Kalimát Kamál Asmá’ ‘Izzat Mashíyyat ‘Ilm Qudrat Qawl Masá’il Sharaf Sulṭán Mulk ‘Alá’'.split(' ')
 const labels=['Jalál Jamál Kamál Fiḍál ‘Idál Istijlál Istiqlál'.split(' '),names,[...names.slice(0,18),'Ayyám-i-Há','‘Alá’'],'Alif Bá Ab Dál Báb Váv Abad Jád Bahá Ḥubb Bahháj Javáb Aḥad Vahháb Vidád Badí‘ Bahí Abhá Váḥid'.split(' ')]
 const counts=[7,19,20,19,19,19],periods=[7,19,380,7220,137180,2606420]
-let slot=5,days=0,drag,anim
+let layout=1,slot=5,days=0,drag,anim
 const center=()=> (boundaries[slot]+boundaries[slot+1])/2
-const order=()=>{const a=[1,2,3,4,5];a.splice(slot,0,0);return a}
+// Ring IDs in outside-to-inside order
+const order=()=>[[0,1,2,3,4,5],[5,4,3,2,1,0],[1,2,3,4,5,0]][layout]
 function metrics(){
  const r=center(),s=r*tau/7,t=+$('load').value,f=t*1000/r
  $('radius').textContent=r+' mm'
@@ -20,7 +21,7 @@ function ring(i,outer,inner,paper=false){
  for(let k=0;k<n;k++){
   const index=(k+[0,0,0,11,9,0][i])%n
   const name=labels[i]?.[index]??index+1
-  const font=i===0?Math.min(15,r*.135):Math.min(14,r*.047+3)
+  const font=i===0?Math.min(15,r*.135):Math.min(14,r*.047+3,(r*360/n*Math.PI/180-5)/(String(name).length*.6))
   const num=i>0&&i<4?(i===2&&index===18?'✴':i===2&&index===19?19:index+1):''
   out+='<g transform="rotate('+k*360/n+')" fill="'+ink+'" text-anchor="middle" font-family="Georgia">'
   out+='<path transform="rotate('+180/n+')" stroke="'+ink+'" stroke-width=".55" opacity=".65" d="M0 -'+(inner+2)+'V-'+(outer-2)+'"/>'
@@ -35,15 +36,18 @@ function rotate(n){
  periods.forEach((p,i)=>$('wheel'+i).setAttribute('transform','rotate('+(-360*n/p)+')'))
 }
 function build(){
+ slot=order().indexOf(0)
+ $('sequence').textContent='From center · '+order().slice().reverse().map(id=>['Weekday','Day','Month','Year','Váḥid','Kull-i-Shay’'][id]).join(' → ')
  let out='<circle r="305" fill="#61452d"/>'
  order().forEach((i,j)=>out+='<g id="wheel'+i+'">'+ring(i,boundaries[j],boundaries[j+1])+'</g>')
+ if(layout===2)out+='<circle r="96" stroke="#faf7ef" stroke-width="5" fill="none"/>'
  const r=center(),x=r*Math.sin(tau/7),y=-r*Math.cos(tau/7)
  out+='<circle r="61" fill="#f7edd8"/><g text-anchor="middle" font-family="Georgia" fill="#143d37"><text font-size="30" y="4">183</text><text y="22" font-size="13">B.E.</text></g>'
  out+='<path d="M0 -'+r+'A'+r+' '+r+' 0 0 0 '+(-x)+' '+y+'" fill="none" stroke="#ffa65c" stroke-width="3"/>'
  out+='<path fill="#ffa65c" transform="rotate(-51.42857) translate(0,-'+r+')" d="M-6 0L5 -5V5Z"/>'
  out+='<path fill="#ff9c45" stroke="#5c4123" d="M-7 -315H7L0 -303Z"/>'
  dial.innerHTML=out;rotate(days);metrics()
- document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===slot))
+ document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===layout))
 }
 function snap(target){
  cancelAnimationFrame(anim)
@@ -63,7 +67,7 @@ dial.onpointermove=e=>{
  drag.a=a;rotate(Math.max(0,Math.min(18,days-Math.atan2(Math.sin(d),Math.cos(d))*7/tau)))
 }
 dial.onlostpointercapture=()=>{drag=null;snap(Math.round(days))}
-document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{slot=+b.dataset.i;build()})
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{layout=+b.dataset.i;build()})
 $('load').oninput=metrics
 $('back').onclick=()=>snap(Math.round(days)-1)
 $('next').onclick=()=>snap(Math.round(days)+1)
