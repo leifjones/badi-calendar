@@ -40,8 +40,7 @@ function draw(value=t){
  const number=id===1||id===3?n+1:id===2&&sectors[n]!==19?sectors[n]+1:null
  const width=rad*2*Math.PI/count-9,size=Math.min(number?16:id===0?23:19,width/(str.length*.63))
  out+='<g transform="rotate('+angle+')"><path transform="rotate('+180/count+')" d="M0 '+(rad-h/2)*sign+'v'+h*sign+'" stroke="#bc995d" opacity=".65"/>'
- if(id!==2&&!a&&!parked)out+='<rect x="'+(-width/2)+'" y="'+(rad*sign-h/2+2)+'" width="'+width+'" height="'+(h-4)+'" rx="6" fill="#ffdf93" stroke="#bb8435" stroke-width="2"/>'
- const ink=id!==2&&!a&&!parked?'#241d13':dark?'#fff6e0':'#203e36'
+ const ink=dark?'#fff6e0':'#203e36'
  if(number)out+='<text y="'+(sign*rad-3)+'" font-size="15" font-weight="bold" fill="'+ink+'">'+number+'</text>'
  out+='<text y="'+(sign*rad+(number?7:0)+size*.33)+'" font-size="'+size+'" fill="'+ink+'">'+str+'</text></g>'
  }
@@ -50,6 +49,24 @@ function draw(value=t){
   out+='</g><path d="M-6 '+edge+'h12l-6 '+(-sign*7)+'Z" fill="'+(dark?'#fff6e0':'#203e36')+'"/>'
  }
  })
+ // Fixed open frame. Leave a gap for moving month labels and the parked day ring.
+ const theta=Math.PI/19
+ const p=(radius,side)=>[side*radius*Math.sin(theta),sign*radius*Math.cos(theta)].join(' ')
+ let frame='M'+p(82,-1)+'Q0 '+sign*82/Math.cos(theta)+' '+p(82,1)
+ frame+='M'+p(341,-1)+'Q0 '+sign*341/Math.cos(theta)+' '+p(341,1)
+ for(const side of [-1,1]){
+  for(const ring of rings){
+   const {id,rad}=ring
+   const gap=id===2||(ha&&id===1)
+   const start=rad-h/2,end=rad+h/2
+   const lo=start<86?82:start,hi=end>336?341:end
+   frame+='M'+p(lo,side)+'L'+p(gap?start+5:hi,side)
+   if(gap)frame+='M'+p(end-5,side)+'L'+p(hi,side)
+  }
+ }
+ out+='<g id="reading-frame" fill="none" stroke-linecap="round" pointer-events="none">'+
+  '<path d="'+frame+'" stroke="#102f2c" stroke-width="5"/>'+
+  '<path d="'+frame+'" stroke="#fffaf0" stroke-width="2.5"/></g>'
  svg.innerHTML=out+'<circle r="78" fill="none" stroke="#d7b675"/><g fill="#ffedc8">'+(ha?'<text y="-15" font-size="29">'+y+' B.E.</text><text y="13" font-size="18">Ayyám-i-Há</text><text y="39" font-size="20">Day '+(d+1)+' of '+lengths[i]+'</text>':'<text y="-34" font-size="23">✴</text><text y="16" font-size="48">'+y+'</text><text y="47" font-size="18">B.E.</text>')+'</g>'
  if(Math.abs(t-old)===1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const delta=(phase(t)-phase(old))*18
