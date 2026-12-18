@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanical Lab · Badí‘ Calendar</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1500px;color:#173e38;background:#f9f6ee;font:15px/1.45 system-ui}header,.row,nav,.bar{display:flex;align-items:center;gap:6px}header,.row{justify-content:space-between}header{padding:16px 4%;border-bottom:1px solid #ccc9ba;font:22px Georgia}a{font:14px system-ui;color:inherit}main{display:grid;grid-template-columns:1fr 340px;gap:26px;padding:24px 3%}article{min-width:0}#view{height:clamp(440px,68vh,820px);position:relative;overflow:hidden;background:radial-gradient(#fdfbf4,#e3e4d9);border-radius:16px}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+button{background:transparent;color:inherit;border:1px solid #aeb7ad;border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}button.active,button:hover{background:#184b43;color:white}nav{position:absolute;top:12px;left:12px;background:#faf7efdb;border-radius:9px}nav button{font-size:13px;padding:7px 10px}.bar{margin:12px 0;flex-wrap:wrap}.bar button{flex:1;white-space:nowrap}small,legend{font:bold 11px system-ui;text-transform:uppercase;letter-spacing:1.7px;color:#80592f}h1{font:34px Georgia;margin:6px 0}p{margin:9px 0;color:#455d56}input{accent-color:#18665a;vertical-align:middle}input[type=range]{width:100%;margin:10px 0 16px}fieldset{border:0;border-top:1px solid #ccc9ba;margin:14px 0;padding:10px 0}label{display:block;margin:4px 0}output{font-variant-numeric:tabular-nums}#tip{position:absolute;bottom:8px;width:100%;text-align:center;font-size:12px;pointer-events:none}#tip span{background:#faf7efdb;padding:4px 8px;border-radius:8px}#parts{display:grid;grid-template-columns:1fr 1fr;font-size:13px}details{font-size:14px}summary{cursor:pointer;font-weight:bold}
+@media(max-width:900px){main{display:flex;flex-direction:column;padding:10px 3%;gap:4px}#view{height:clamp(330px,52vh,580px)}header{font-size:18px}h1{font-size:26px}button{padding:8px;font-size:14px}article{display:contents}aside{display:contents}#pick{order:-1}#pick p{font-size:13px}#pick small{display:none}.bar{margin:6px 0}input[type=range]{margin:6px 0 10px}}
+</style>
+<header>✴ &nbsp; Mechanical Lab<a href="index.html">← Calendar</a></header>
+<main><article>
+<div id="view"><nav><button data-v="0">Front</button><button data-v="1">Angle</button><button data-v="2">Edge</button><button data-v="3">Rear</button></nav>
+<div id="tip"><span>Drag to orbit · Scroll or pinch to zoom</span></div></div>
+<div class="bar"><button id="play">▶ Run</button><button id="back">−1 day</button><button id="step">+1 day</button><button id="reset">Reset</button></div>
+<div class="row"><label for="drive">Turn day ring</label><output id="angle"></output></div>
+<input type="range" id="drive" min="0" max="19" value="0" step=".01">
+</article><aside>
+<div id="pick"><small>Badí‘ calendar · 01 / day & month</small><h1>Two-ring study</h1>
+<div class="bar"><button data-m="0">A · Stack</button><button data-m="1">B · Rings</button><button data-m="2">C · Hybrid</button></div><p id="desc"></p></div>
+<div class="row"><label for="spread">Explode layers</label><output id="pct">0%</output></div>
+<input type="range" id="spread" min="0" max="100" value="0">
+<div class="row"><label for="zoom">Zoom</label><output id="scale">1×</output></div>
+<input type="range" id="zoom" min=".6" max="3" step=".01" value="1">
+<fieldset><legend>Make transparent</legend><div id="parts"></div></fieldset>
+<small>Transmission · 20 to 1</small><p id="ratio"></p>
+<details open><summary>What to look for</summary><p id="notes"></p></details>
+<details><summary>Model limits</summary><p>One ordinary month. Positions follow calculated gear ratios. Teeth and bearings are illustrative. The model omits fasteners, tolerances, friction, daily detents and the Ayyám-i-Há changeover. Exploding the layers preserves their motion for comparison.</p></details>
+</aside></main>
+<script src="three.min.js"></script><script src="lab.js"></script></html>
