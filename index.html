@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badí‘ Calendar Wheel</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#faf6ec;color:#183d38;font:16px system-ui;max-width:1250px;padding:0 4%}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:6px}header{padding:20px 0;border-bottom:1px solid #cfc7b5;font:23px Georgia}main{display:grid;grid-template-columns:60% 35%;gap:5%;align-items:center;padding:24px 0}svg{width:100%;touch-action:none;user-select:none;cursor:grab;filter:drop-shadow(0 6px 5px #50351c28)}text{font-family:Georgia;text-anchor:middle}small,dt{font:600 11px system-ui;letter-spacing:1.5px;text-transform:uppercase;color:#796139}h1{font:normal clamp(32px,3vw,46px) Georgia;margin:10px 0}button,input,select{background:transparent;border:1px solid #bab6a6;padding:10px;border-radius:7px;font:inherit;color:inherit;min-width:0;cursor:pointer}button:hover,button.active{background:#19443e;color:white}dd{margin:0;text-align:right}dl .row{border-bottom:1px solid #ddd4c4;padding:9px 0}p,footer{font-size:13px;line-height:1.55;color:#586860}a{color:inherit}footer{border-top:1px solid #ccc4b4;padding:15px 0}input{flex:1}summary{cursor:pointer}details label{display:block;margin:12px 0}
+@media(max-width:760px){main{display:flex;flex-direction:column;gap:16px;padding:12px 0}section{width:100%}header{font-size:19px;padding:12px 0}svg{max-width:470px}footer{flex-wrap:wrap}}
+</style>
+<header><span>✴ &nbsp; Badí‘ Calendar Wheel</span><button id="today">Today</button></header>
+<main><svg viewBox="-354 -354 708 708" aria-label="Calendar wheel, drag a ring to change the date"></svg>
+<section><small id="civil"></small><h1 id="headline"></h1>
+<div class="row"><button id="prev" aria-label="Previous day">←</button><input id="date" aria-label="Gregorian date" type="date"><button id="next" aria-label="Next day">→</button></div>
+<dl></dl>
+<div class="row"><small>Reading frame</small><button id="topBtn">12 o’clock</button><button id="bottomBtn">6 o’clock</button></div>
+<p>Drag a ring or use ← and → to step through days. The two inner cycles stay fixed within this date range.</p>
+<details><summary>Wheel settings</summary><label><input type="checkbox" id="reverse"> Reverse ring order</label><label><input type="checkbox" checked id="week"> Show weekday ring</label></details>
+</section></main>
+<footer><span>Daytime dates · Today uses local midnight. The Bahá’í day begins at sunset.</span><a href="https://guidelines.bahai.org.nz/wp-content/uploads/2022/07/Badi-Calendar-Table-of-Dates.pdf">172–221 B.E. date table ↗</a></footer>
+<script src="calendar.js"></script><script src="wheel.js"></script></html>
