@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six-ring study · Mechanical Lab</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.45 system-ui;background:#faf8f1;color:#193e37;max-width:1560px;margin:auto}
+header,nav,.row,.rail{display:flex;align-items:center;gap:8px}header,.row{justify-content:space-between}header{padding:16px 4%;border-bottom:1px solid #dedacf;font:22px Georgia}a{font:14px system-ui;color:inherit}main{padding:24px 3%;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:3%}
+#stage{height:clamp(440px,72vh,960px);background:radial-gradient(ellipse at 42% 35%,#faf7ee,#dadcd2);border-radius:16px;overflow:hidden;position:relative}canvas{touch-action:none;cursor:grab;display:block}nav{position:absolute;top:10px;left:10px;padding:3px;background:#ffffffe0;border-radius:10px;gap:2px}
+button,select{font:inherit;color:inherit;border-radius:7px;padding:8px 11px;background:transparent;border:1px solid #c3c5b9;cursor:pointer}button.on,button:hover{background:#154d44;color:#fff}nav button{border:0;font-size:13px}
+small{font:bold 11px system-ui;color:#805738;letter-spacing:1.6px;text-transform:uppercase}h1{font:36px Georgia;margin:5px 0 14px}.row{margin:10px 0 5px}output{font-variant-numeric:tabular-nums}input{accent-color:#15584a;vertical-align:middle}input[type=range]{width:100%;margin:4px 0 8px}.rail button{flex:1;font-size:14px}.rail{margin-bottom:15px}p,details{color:#50635b;font-size:14px}summary{cursor:pointer}#stats{display:flex;gap:24px;justify-content:center;padding:12px 0}b{display:block;font:23px Georgia}#hint{position:absolute;bottom:9px;left:0;right:0;text-align:center;font-size:12px;pointer-events:none}#hint span{background:#faf8f1de;padding:4px 10px;border-radius:8px}
+hr{border:0;border-top:1px solid #dcdacb;margin:16px 0}
+@media(max-width:860px){main{display:block;padding:10px 3%}header{font-size:18px;flex-wrap:wrap}#stage{height:clamp(300px,45vh,530px)}h1{font-size:24px;display:inline}aside>small{display:none}#stats{gap:14px;padding:8px 0}b{font-size:18px}small{font-size:9px}.row{margin:6px 0}nav button{padding:7px}#wrap{position:sticky;top:0;z-index:2;background:#faf8f1}button{padding:7px}a{font-size:13px}}
+</style>
+<header>✴ Mechanical Lab<a href="lab.html">Two-ring gears ↗</a><a href="index.html">Calendar ↗</a></header>
+<main><div id="wrap"><div id="stage"><nav><button data-view="0">Front</button><button data-view="1">Angle</button><button data-view="2">Grazing</button><button data-view="3">Edge</button></nav><div id="hint"><span>Drag to orbit · Pinch or scroll to zoom</span></div></div>
+<div id="stats"><div><small>Diameter</small><b>24 in</b></div><div><small>Center rise</small><b id="rise"></b></div><div><small>Face stack</small><b id="depth"></b></div></div></div>
+<aside><small>Badí‘ calendar · 02 / form</small><h1>Six-ring study</h1>
+<div class="row"><label for="step">Rise per ring</label><output id="stepVal"></output></div>
+<input type="range" id="step" min="0" max="10" step=".5" value="2.5">
+<div class="rail"><button data-step="0">Flush</button><button data-step="2.5">Subtle</button><button data-step="6">Stepped</button></div>
+<div class="row"><label for="finish">Material</label><select id="finish"><option>Maple</option><option>Walnut</option><option>Matte plastic</option></select></div>
+<div class="row"><label for="edge">Edge</label><select id="edge"><option>Rounded</option><option>Beveled</option><option>Square</option></select></div>
+<div class="row"><label for="thick">Face thickness</label><output id="thickVal"></output></div>
+<input type="range" id="thick" min="3" max="10" step=".5" value="6">
+<div class="row"><label for="gap">Ring gap</label><output id="gapVal"></output></div>
+<input type="range" id="gap" min=".5" max="5" step=".5" value="1.5">
+<hr><div class="row"><label for="explode">Explode layers</label><output id="explodeVal"></output></div>
+<input type="range" id="explode" min="0" max="100" value="0">
+<label><input type="checkbox" id="pads"> Show three support pads per disc</label>
+<div class="row"><label for="zoom">Zoom</label><output id="zoomVal"></output></div>
+<input type="range" id="zoom" min=".7" max="4" step=".05" value="1">
+<div class="row"><button id="turn">Turn one day</button><button id="reset">Reset study</button></div>
+<p>Try Grazing and switch between Flush and Stepped. Each step raises the next ring toward you. The hub follows the innermost ring.</p>
+<details><summary>Construction assumptions</summary><p>Six 3 mm carrier discs share a central axis, with 2 mm between them. Annular spacers lift the visible faces. The stack measurement excludes the housing, bearings and transmission. Optional sliding pads sit under the carriers. The exploded view exaggerates separation.</p><p>Illustrative finishes and ordinary-day motion from 1 Bahá 183 B.E. The motion loops after 19 days. This study covers shape and clearance, with no simulation of friction, gearing or dust.</p></details></aside></main>
+<script src="three.min.js"></script><script src="relief.js"></script></html>
