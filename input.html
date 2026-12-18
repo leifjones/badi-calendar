@@ -5,11 +5,11 @@
 @media(max-width:820px){main{display:flex;flex-direction:column;padding:10px 0}aside,article{display:contents}#pick{order:-1;width:100%}h1{font-size:25px}#pick small{display:none}#dial{max-height:48vh}#panel{width:100%}#note{margin:4px}header{font-size:13px}header strong{font-size:17px}dl{margin:5px 0}}
 @page{size:portrait;margin:8mm}
 @media print{body{max-width:none;padding:0;background:white;color:black}main,header{display:none}#paper{display:block;width:192mm;margin:auto;font-size:10pt}#pattern{width:192mm;height:192mm}#paper h2{margin:0}#paper p{margin:2mm 0}}
-</style>
+nav button{padding:9px 3px;font-size:13px;white-space:nowrap}</style>
 <header><strong>✴ Mechanical Lab</strong><a href="relief.html">Six-ring study ↗</a><a href="index.html">Calendar ↗</a></header>
 <main><article><svg id="dial" viewBox="-317 -317 634 634" aria-label="Six calendar rings. Drag the teal weekday ring horizontally to advance or reverse."></svg><p id="note">Drag the teal ring left at the top. The copper arc shows one day of travel.</p></article>
 <aside><div id="pick"><small>24-inch calendar · input study</small><h1>One day by hand</h1>
-<nav><button data-i="0">Outer</button><button data-i="4">Near hub</button><button data-i="5">Inner</button></nav></div>
+<nav><button data-i="0">A · Original</button><button data-i="1">B · Reversed</button><button data-i="2">C · Separate</button></nav><p id="sequence" style="font-size:13px;margin:6px 0"></p></div>
 <div id="panel">
 <div class="row"><button id="back">−1 day</button><button id="next">+1 day</button><button id="reset">Reset</button></div>
 <dl aria-live="polite"><div class="row"><dt>Finger radius</dt><dd id="radius"></dd></div><div class="row"><dt>Travel per day</dt><dd id="travel"></dd></div><div class="row"><dt>Force vs. outer ring</dt><dd id="ratio"></dd></div></dl>
@@ -25,4 +25,4 @@
 <svg id="pattern" viewBox="-96 -96 192 192"></svg>
 <div style="width:50mm;border-bottom:1pt solid black">50 mm</div>
 <p>Cut out the disc and pin the center cross to cardboard. Mark a fixed reference just beyond the rim. Turn one dot to the next. Each step traces 70.9 mm at a radius of 79 mm. The paper models reach only.</p></section>
-<script src="input.js"></script></html>
+<script src="input.js?v=2"></script></html>
